@@ -1,0 +1,106 @@
+{
+    "FileVersion": "2.3.1",
+    "EnableAddressable": true,
+    "LocationToLower": false,
+    "IncludeAssetGUID": false,
+    "OutputNameStyle": 0,
+    "BuildBundleType": 1,
+    "BuildPipeline": "EditorSimulateBuildPipeline",
+    "PackageName": "ASTLike",
+    "PackageVersion": "Simulate",
+    "PackageNote": "2025/8/24 22:00:43",
+    "AssetList": [
+        {
+            "Address": "atsconfigs_tbentry",
+            "AssetPath": "Assets/Game/ATSLike_Res/Config/atsconfigs_tbentry.bytes",
+            "AssetGUID": "",
+            "AssetTags": [],
+            "BundleID": 0,
+            "DependBundleIDs": []
+        },
+        {
+            "Address": "atsconfigs_tbfirst",
+            "AssetPath": "Assets/Game/ATSLike_Res/Config/atsconfigs_tbfirst.bytes",
+            "AssetGUID": "",
+            "AssetTags": [],
+            "BundleID": 0,
+            "DependBundleIDs": []
+        },
+        {
+            "Address": "atsconfigs_tbsecond",
+            "AssetPath": "Assets/Game/ATSLike_Res/Config/atsconfigs_tbsecond.bytes",
+            "AssetGUID": "",
+            "AssetTags": [],
+            "BundleID": 0,
+            "DependBundleIDs": []
+        },
+        {
+            "Address": "GameScene",
+            "AssetPath": "Assets/Game/ATSLike_Res/Scene/GameScene.unity",
+            "AssetGUID": "",
+            "AssetTags": [],
+            "BundleID": 1,
+            "DependBundleIDs": []
+        },
+        {
+            "Address": "MyShaderVariants",
+            "AssetPath": "Assets/Game/ATSLike_Res/ShaderVariants/MyShaderVariants.shadervariants",
+            "AssetGUID": "",
+            "AssetTags": [
+                "ShaderVariants"
+            ],
+            "BundleID": 3,
+            "DependBundleIDs": []
+        },
+        {
+            "Address": "LoadingView",
+            "AssetPath": "Assets/Game/ATSLike_Res/UI/LoadingView.prefab",
+            "AssetGUID": "",
+            "AssetTags": [],
+            "BundleID": 2,
+            "DependBundleIDs": []
+        }
+    ],
+    "BundleList": [
+        {
+            "BundleName": "assets_game_atslike_res_config.bundle",
+            "UnityCRC": 0,
+            "FileHash": "34e204d3072fe88d43e24142cfc9528a",
+            "FileCRC": "00000000",
+            "FileSize": 120,
+            "Encrypted": false,
+            "Tags": [],
+            "DependBundleIDs": []
+        },
+        {
+            "BundleName": "assets_game_atslike_res_scene.bundle",
+            "UnityCRC": 0,
+            "FileHash": "692cf8124c373b42583aef0896244aa0",
+            "FileCRC": "00000000",
+            "FileSize": 290552,
+            "Encrypted": false,
+            "Tags": [],
+            "DependBundleIDs": []
+        },
+        {
+            "BundleName": "assets_game_atslike_res_ui.bundle",
+            "UnityCRC": 0,
+            "FileHash": "d0b845adeff88de65d6fa6b3143d43e2",
+            "FileCRC": "00000000",
+            "FileSize": 13929,
+            "Encrypted": false,
+            "Tags": [],
+            "DependBundleIDs": []
+        },
+        {
+            "BundleName": "unityshaders.bundle",
+            "UnityCRC": 0,
+            "FileHash": "89a5fa298f8313189e36be3b73711197",
+            "FileCRC": "00000000",
+            "FileSize": 2624,
+            "Encrypted": false,
+            "Tags": [],
+            "DependBundleIDs": []
+        }
+    ]
+}
