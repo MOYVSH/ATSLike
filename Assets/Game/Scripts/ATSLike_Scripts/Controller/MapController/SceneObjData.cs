@@ -52,7 +52,7 @@ public class SceneObjData : MonoBehaviour
     private void Updateobj()
     {
         //判断该节点的包围盒在不在摄像机视野范围内
-        if(nodeNow.bound.CheckBoundIsInCamera(cameraM))
+        if(nodeNow.bound.CheckBoundIsInCameraSIMD(cameraM))
         {
             //判断该对象是否被渲染
             if(gameObject.GetComponent<Renderer>().enabled == false)
@@ -61,7 +61,7 @@ public class SceneObjData : MonoBehaviour
             } 
         }
         //不在
-        else if(!nodeNow.bound.CheckBoundIsInCamera(cameraM))
+        else
         {
             if(gameObject.GetComponent<Renderer>().enabled == true)
             {

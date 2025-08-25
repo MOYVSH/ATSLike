@@ -98,7 +98,7 @@ public class QuadNode : IQuadTreeNode
             for(int i = 0; i < childList.Length; ++i)
             {
                 //如果该孩子节点的包围盒在摄像机视野范围内
-                if (childList[i].bound.CheckBoundIsInCamera(camera))
+                if (childList[i].bound.CheckBoundIsInCameraSIMD(camera))
                 {
                     childList[i].TriggerMove(camera);
                 }

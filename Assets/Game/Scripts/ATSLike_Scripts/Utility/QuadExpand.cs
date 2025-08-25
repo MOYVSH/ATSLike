@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 public static class QuadExpand
@@ -55,6 +56,62 @@ public static class QuadExpand
                 }
             }
         }
+        return false;
+    }
+    
+    public static bool CheckBoundIsInCameraSIMD(this Bounds bound, Camera camera)
+    {
+        // 合并矩阵，减少每次循环的乘法次数
+        var matrix = camera.projectionMatrix * camera.worldToCameraMatrix;
+
+        // 预先缓存center和extents，减少属性访问
+        var center = bound.center;
+        var extents = bound.extents;
+
+        // 用于存储8个顶点的坐标
+        float4[] points = new float4[8];
+        int idx = 0;
+
+        // 生成8个顶点坐标
+        for (int i = -1; i <= 1; i += 2)
+        {
+            for (int j = -1; j <= 1; j += 2)
+            {
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    // 使用float4存储顶点坐标，方便SIMD批量运算
+                    points[idx++] = new float4(
+                        center.x + i * extents.x,
+                        center.y + j * extents.y,
+                        center.z + k * extents.z,
+                        1f
+                    );
+                }
+            }
+        }
+
+        int code = 63;
+        // 批量处理8个顶点
+        for (int n = 0; n < 8; n++)
+        {
+            // 使用math.mul进行矩阵乘法，利用SIMD加速
+            float4 proj = math.mul(matrix, points[n]);
+
+            int _code = 0;
+            // 判断该点是否在视锥体外部
+            if (proj.x < -proj.w) _code |= 1;
+            if (proj.x > proj.w) _code |= 2;
+            if (proj.y < -proj.w) _code |= 4;
+            if (proj.y > proj.w) _code |= 8;
+            if (proj.z < -proj.w) _code |= 16;
+            if (proj.z > proj.w) _code |= 32;
+
+            code &= _code;
+            // 只要有一个点在视锥体内，直接返回true
+            if (code == 0)
+                return true;
+        }
+        // 所有点都在视锥体外部，返回false
         return false;
     }
 }
